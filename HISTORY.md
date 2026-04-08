@@ -1,0 +1,26 @@
+# Workspace History
+
+> Chronological log of all work done in this workspace. Updated every session.
+> Most recent entries at the top. Each entry has a date, title, and bullet points.
+>
+> **How it works:** When you run `/commit` after meaningful work, Claude adds an entry here
+> automatically. You don't need to write this file yourself.
+
+---
+
+## 2026-04-08
+
+### InfraOS Install
+- Initialized Git version control and connected to GitHub (aiden-hendler/aios-demo)
+- Created `.gitignore` to protect secrets and exclude module archives
+- Created `.env.example` and set up GitHub token for authentication
+- Created `HISTORY.md` changelog (this file)
+- Created `docs/` system with routing index and templates
+- Installed `/commit` command for structured commits with auto-documentation
+- Updated `/prime` to load HISTORY.md and docs/_index.md each session
+- Added shell aliases `cs` and `cr` to `~/.bashrc`
+
+### ContextOS Install
+- Built context layer from `My Business Context.md`
+- Wrote all 4 context files: business-info, personal-info, strategy, current-data
+- Personalised CLAUDE.md with Context Summary section
