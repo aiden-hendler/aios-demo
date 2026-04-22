@@ -8,7 +8,14 @@
 
 ---
 
-## 2026-04-22
+## 2026-04-22 (CommandOS)
+
+### CommandOS Install — Telegram AI Bot
+- Installed CommandOS module: @matara_hq_bot connected to Matara HQ Telegram group
+- Bot dispatches Claude Code agents per message via Agent SDK (uses Claude subscription, no API key)
+- General agent (persistent) + spawned agents (/new) + voice, charts, PDFs
+- Windows compatibility fixes applied: file locking, UTF-8, PDF library swap (xhtml2pdf)
+- Bot runs as detached Windows process; start command in `docs/command-os.md`
 
 ### Invoice Collector Path Update
 - Updated `collect_invoices.py` to read from `C:\Users\Aiden\projects\AAA\Admin\Invoicing\Invoice-Master.xlsx`
