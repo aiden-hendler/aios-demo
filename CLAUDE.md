@@ -74,6 +74,28 @@ These are how you know your AIOS is working:
 
 ---
 
+## Data & Intelligence Layer (DataOS + IntelOS)
+
+Two databases run daily, feeding fresh context into every session:
+
+**DataOS** — Business metrics at `data/data.db`
+- Revenue, invoices, FX rates collected every morning
+- Connected sources: FX Rates (ECB, free), Invoice Master (`areas/finance/Invoice-Master.xlsx`)
+- Run manually: `python scripts/collect.py`
+
+**IntelOS** — Meeting intelligence at `data/intel.db`
+- Fireflies meeting transcripts pulled daily (last 7 days)
+- Full transcript text, summaries, action items, participants
+- Run manually: `python scripts/intel/collect_all.py`
+
+**Both run automatically** via Windows Task Scheduler at 7:00 AM daily (`scripts/run_collect.bat`).
+
+`context/group/key-metrics.md` is auto-generated after every run and loaded by `/prime` — it shows revenue, recent meetings, and FX rates.
+
+For direct database queries, load `reference/data-access.md` for all table schemas and example SQL.
+
+---
+
 ## Workspace Structure
 
 ```
@@ -91,13 +113,30 @@ These are how you know your AIOS is working:
 │   ├── business-info.md     # What the business does
 │   ├── personal-info.md     # Who you are, your role
 │   ├── strategy.md          # Current priorities and goals
-│   ├── current-data.md      # Key metrics and current state
+│   ├── current-data.md      # Qualitative notes on current state (pipeline, blockers)
+│   ├── group/
+│   │   └── key-metrics.md   # Auto-generated current metrics (from DB) — loaded by /prime
 │   └── import/              # Drop documents here for Claude to analyze
+├── data/
+│   └── data.db              # SQLite database — all metrics, daily snapshots
 ├── module-installs/         # AIOS modules — drop module folders here, install with /install
 ├── plans/                   # Implementation plans created by /create-plan
 ├── outputs/                 # Work products and deliverables
-├── reference/               # Templates, examples, reusable patterns
-├── scripts/                 # Automation scripts (added by modules)
+├── reference/
+│   └── data-access.md       # Full table schemas, SQL queries, collection details
+├── scripts/                 # DataOS + IntelOS collection scripts
+│   ├── db.py                # DataOS database framework
+│   ├── config.py            # Environment/credential loader
+│   ├── collect.py           # DataOS orchestrator (FX rates, invoices)
+│   ├── collect_fx_rates.py  # FX rates collector (ECB, no auth)
+│   ├── collect_invoices.py  # Invoice Master collector (reads Excel file)
+│   ├── generate_metrics.py  # Generates context/group/key-metrics.md
+│   ├── run_collect.bat      # Daily runner (Task Scheduler — DataOS + IntelOS)
+│   └── intel/
+│       ├── db.py            # IntelOS database framework (data/intel.db)
+│       ├── collect_fireflies.py  # Fireflies meeting transcript collector
+│       ├── classify.py      # Meeting classifier
+│       └── collect_all.py   # IntelOS orchestrator
 └── shares/                  # Packaged systems for sharing (created by /share)
 ```
 
@@ -106,12 +145,14 @@ These are how you know your AIOS is working:
 | Directory          | Purpose                                                                                |
 | ------------------ | -------------------------------------------------------------------------------------- |
 | `context/`         | Who you are, your business, current priorities, strategies. Read by `/prime`.           |
+| `context/group/`   | Auto-generated files (key-metrics.md). Refreshed by collection runs.                  |
 | `context/import/`  | Drop any docs here (business plans, ChatGPT exports, etc.) for Claude to analyze.      |
+| `data/`            | SQLite database with all collected metrics and daily snapshots.                        |
 | `module-installs/` | AIOS modules go here. Install them with `/install module-installs/{module-name}`.      |
 | `plans/`           | Detailed implementation plans. Created by `/create-plan`, executed by `/implement`.    |
 | `outputs/`         | Deliverables, analyses, reports, and work products.                                    |
-| `reference/`       | Helpful docs, templates and patterns to assist in various workflows.                   |
-| `scripts/`         | Automation scripts — added by modules as you install them.                             |
+| `reference/`       | Helpful docs, templates, patterns — including `data-access.md` for DB schemas.        |
+| `scripts/`         | DataOS collectors and framework scripts.                                               |
 | `shares/`          | Packaged systems for sharing. Created by `/share`, ready to hand off.                  |
 
 ---
@@ -151,6 +192,12 @@ Example: `/create-plan add a competitor analysis command`
 Reads the plan, executes each step in order, validates the work, and updates the plan status.
 
 Example: `/implement plans/2026-01-28-competitor-analysis-command.md`
+
+### /update-data
+
+**Purpose:** Refresh business metrics on demand.
+
+Runs `python scripts/collect.py` to pull fresh data from all sources and regenerate `key-metrics.md`. The daily scheduled task handles this automatically, but run this manually if you've updated the Invoice Master spreadsheet or want current FX rates mid-day.
 
 ### /share [system or feature]
 

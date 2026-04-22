@@ -15,14 +15,15 @@
 
 ## Key Metrics
 
-| Metric | Current Value | Target | Notes |
-|--------|---------------|--------|-------|
-| Monthly Recurring Revenue | R0 | R100k+/month (12 months) | No retainers signed yet |
-| Total revenue received | R15,500 | — | Rothko Phase 1 only |
-| Monthly burn | ~R17k–R18k/month | Reduce | AAA R15k + tools R2–3k |
-| Active clients | 1 (Rothko) | 3 | Phase 1 in delivery |
-| Confirmed pipeline | R15,500 | R150k (30 days) | Rothko Phase 1 only |
-| Unconfirmed pipeline | R105k–R245k+ | — | See pipeline table below |
+> Revenue and invoice figures are now auto-tracked by DataOS — see `context/group/key-metrics.md` for live numbers.
+> This section now tracks targets and qualitative context only.
+
+| Metric | Target | Notes |
+|--------|--------|-------|
+| Monthly Recurring Revenue | R100k+/month (12 months) | No retainers signed yet |
+| Monthly burn | Reduce below R15k | AAA R15k + tools R2–3k |
+| Active clients | 3 | Currently 1 (Rothko) |
+| Confirmed pipeline | R150k in 30 days | See pipeline table below |
 
 ## Pipeline (April 2026)
 
@@ -42,14 +43,9 @@
 
 ## Data Sources
 
-- Revenue/invoices: Manual tracking (no formal CRM or dashboard yet)
-- Pipeline: This file (manual updates)
+- Revenue/invoices: **DataOS** — auto-collected daily from `areas/finance/Invoice-Master.xlsx`
+- FX rates: **DataOS** — auto-collected daily (ECB data, USD base)
+- Pipeline status: This file (manual updates)
 - Time tracking: Manual logging on Rothko engagement
 
----
-
-## Automation Note
-
-*This is a static snapshot. When DataOS is installed, this can be refreshed automatically from real data sources (Stripe, spreadsheets, etc.).*
-
-_Update this file after any change in pipeline status, revenue received, or key metrics._
+_Update this file when pipeline status changes or qualitative context shifts. Revenue numbers update automatically._
