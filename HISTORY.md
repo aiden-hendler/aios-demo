@@ -8,6 +8,15 @@
 
 ---
 
+## 2026-04-22
+
+### Invoice Collector Path Update
+- Updated `collect_invoices.py` to read from `C:\Users\Aiden\projects\AAA\Admin\Invoicing\Invoice-Master.xlsx`
+- INV-2002 (Rothko remainder R7,750 — Unpaid) now visible in DataOS
+- `key-metrics.md` refreshed: R15,500 total invoiced, R7,750 outstanding
+
+---
+
 ## 2026-04-08
 
 ### InfraOS Install
