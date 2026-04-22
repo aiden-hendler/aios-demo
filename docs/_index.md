@@ -14,7 +14,7 @@
 
 | Condition | Doc | Summary |
 |-----------|-----|---------|
-| _(docs will appear here as you build systems — the /commit command adds them automatically)_ | | |
+| Working on the Telegram bot or CommandOS | `docs/command-os.md` | Telegram AI bot — agents, sessions, commands, Windows fixes |
 
 ## Integrations
 
