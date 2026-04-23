@@ -15,6 +15,7 @@
 | Condition | Doc | Summary |
 |-----------|-----|---------|
 | Working on the Telegram bot or CommandOS | `docs/command-os.md` | Telegram AI bot — agents, sessions, commands, Windows fixes |
+| Working on the Daily Brief, funnel metrics, or morning report | `docs/daily-brief.md` | Daily Brief system — architecture, scripts, config, common ops |
 
 ## Integrations
 
