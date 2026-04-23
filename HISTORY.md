@@ -8,6 +8,19 @@
 
 ---
 
+## 2026-04-23
+
+### Daily Brief Install — AI Morning Intelligence Report
+- Installed Daily Brief module: Gemini 2.5 Flash synthesizes metrics + meetings into a morning report
+- Created `context/funnel.md` — Pipeline + Revenue stages mapped to `data.db` tables
+- 5 scripts added to `scripts/`: orchestrator, metrics builder, prompt assembler, dashboard generator, Telegram delivery
+- Brief delivered to new 📊 Daily Brief Telegram topic (topic ID 30) at 7am daily
+- Wired into `run_collect.bat` — runs automatically after DataOS + IntelOS collection each morning
+- 3 Windows bugs fixed: cp1252 encoding on funnel parse, file write, and emoji stdout; matplotlib API mismatch
+- Cost: ~$0.002/brief (~$0.06/month)
+
+---
+
 ## 2026-04-22 (CommandOS)
 
 ### CommandOS Install — Telegram AI Bot
