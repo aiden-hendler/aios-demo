@@ -114,6 +114,7 @@ For direct database queries, load `reference/data-access.md` for all table schem
 │   ├── personal-info.md     # Who you are, your role
 │   ├── strategy.md          # Current priorities and goals
 │   ├── current-data.md      # Qualitative notes on current state (pipeline, blockers)
+│   ├── funnel.md            # Business funnel map — stages, metrics, targets (read by Daily Brief)
 │   ├── group/
 │   │   └── key-metrics.md   # Auto-generated current metrics (from DB) — loaded by /prime
 │   └── import/              # Drop documents here for Claude to analyze
@@ -121,7 +122,8 @@ For direct database queries, load `reference/data-access.md` for all table schem
 │   └── data.db              # SQLite database — all metrics, daily snapshots
 ├── module-installs/         # AIOS modules — drop module folders here, install with /install
 ├── plans/                   # Implementation plans created by /create-plan
-├── outputs/                 # Work products and deliverables
+├── outputs/
+│   └── daily-brief/           # Auto: 7am daily — morning intelligence briefs (markdown)
 ├── reference/
 │   └── data-access.md       # Full table schemas, SQL queries, collection details
 ├── scripts/                 # DataOS + IntelOS collection scripts
@@ -131,7 +133,12 @@ For direct database queries, load `reference/data-access.md` for all table schem
 │   ├── collect_fx_rates.py  # FX rates collector (ECB, no auth)
 │   ├── collect_invoices.py  # Invoice Master collector (reads Excel file)
 │   ├── generate_metrics.py  # Generates context/group/key-metrics.md
-│   ├── run_collect.bat      # Daily runner (Task Scheduler — DataOS + IntelOS)
+│   ├── run_collect.bat      # Daily runner (Task Scheduler — DataOS + IntelOS + Daily Brief at 7am)
+│   ├── daily_brief.py       # Daily Brief orchestrator — synthesizes all data into morning report
+│   ├── metrics.py           # Funnel metrics builder (reads context/funnel.md + data.db)
+│   ├── prompt.py            # Mega-prompt assembler for Gemini
+│   ├── dashboard.py         # Dashboard PNG generator
+│   └── deliver.py           # Telegram delivery (📊 Daily Brief topic)
 │   └── intel/
 │       ├── db.py            # IntelOS database framework (data/intel.db)
 │       ├── collect_fireflies.py  # Fireflies meeting transcript collector
@@ -206,6 +213,16 @@ Runs `python scripts/collect.py` to pull fresh data from all sources and regener
 Deep-dives the code first to fully understand it, then produces a self-contained, beginner-friendly package with a Claude-guided installer (INSTALL.md + README.md + scripts). The recipient gives the folder to Claude Code and says "read INSTALL.md and set this up" — Claude walks them through everything step by step. Runs a 6-stage interactive flow: Research → Scope → Frame → Write → Validate → Deliver. Outputs to `shares/`.
 
 Example: `/share the daily brief system`
+
+### Daily Brief (automated)
+
+Morning intelligence report delivered to the **📊 Daily Brief** Telegram topic every morning at 7am (after data collection). Synthesizes funnel metrics, meeting transcripts, and business context into a Gemini-generated brief. Saved to `outputs/daily-brief/{date}.md`.
+
+- Manual run: `python scripts/daily_brief.py`
+- Test (no delivery): `python scripts/daily_brief.py --test`
+- Specific date: `python scripts/daily_brief.py --date 2026-04-22`
+- Logs: `data/daily-brief.log`
+- Cost: ~$0.002/day (Gemini 2.5 Flash)
 
 ---
 

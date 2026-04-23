@@ -14,6 +14,7 @@
 These files are NOT read during /prime but should be loaded when a task requires deeper analysis:
 
 - `reference/data-access.md` — Full table schemas, SQL query examples, collection scripts. Load when asked to query or analyse business data.
+- `outputs/daily-brief/` — Recent morning intelligence briefs. Load the latest one for context on recent business state, meeting highlights, and action items.
 
 ## Summary
 
