@@ -15,6 +15,8 @@ These files are NOT read during /prime but should be loaded when a task requires
 
 - `reference/data-access.md` — Full table schemas, SQL query examples, collection scripts. Load when asked to query or analyse business data.
 - `outputs/daily-brief/` — Recent morning intelligence briefs. Load the latest one for context on recent business state, meeting highlights, and action items.
+- `gtd/dashboard.md` — GTD operational overview. Load when asked about tasks, projects, or priorities. Mention inbox item count and any flagged items in the session summary.
+- `gtd/next-actions.md` — Full next actions list by context. Load when helping choose what to work on.
 
 ## Summary
 

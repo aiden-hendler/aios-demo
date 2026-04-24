@@ -230,6 +230,14 @@ async def _flush_message_buffer() -> None:
 
     # === ROUTING ===
 
+    # 0. GTD fast-path — instant capture/dashboard/done without agent spin-up
+    if combined_text and not all_photos:
+        from .gtd_handler import is_gtd_command, handle_gtd_command
+        if is_gtd_command(combined_text):
+            reply = handle_gtd_command(combined_text)
+            await last_message.reply(reply, parse_mode="HTML")
+            return
+
     # 1. Agent topic (CC agent session from /new)
     if topic_id and _orchestrator.sessions.get(str(topic_id)):
         await _orchestrator.handle_agent_topic_message(

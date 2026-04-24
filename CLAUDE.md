@@ -120,6 +120,15 @@ For direct database queries, load `reference/data-access.md` for all table schem
 │   └── import/              # Drop documents here for Claude to analyze
 ├── data/
 │   └── data.db              # SQLite database — all metrics, daily snapshots
+├── gtd/                     # GTD productivity system — inbox, projects, actions, dashboard
+│   ├── dashboard.md         # Operational overview — read at session start
+│   ├── inbox.md             # Capture everything here, process with /process
+│   ├── projects.md          # All active projects by area
+│   ├── next-actions.md      # Next actions by context (@me, @claude, @calls, etc.)
+│   ├── waiting-for.md       # Delegated items tracking
+│   ├── someday-maybe.md     # Ideas and deferred commitments
+│   ├── areas.md             # Areas of responsibility
+│   └── review-checklist.md  # Weekly review protocol
 ├── module-installs/         # AIOS modules — drop module folders here, install with /install
 ├── plans/                   # Implementation plans created by /create-plan
 ├── outputs/
@@ -213,6 +222,26 @@ Runs `python scripts/collect.py` to pull fresh data from all sources and regener
 Deep-dives the code first to fully understand it, then produces a self-contained, beginner-friendly package with a Claude-guided installer (INSTALL.md + README.md + scripts). The recipient gives the folder to Claude Code and says "read INSTALL.md and set this up" — Claude walks them through everything step by step. Runs a 6-stage interactive flow: Research → Scope → Frame → Write → Validate → Deliver. Outputs to `shares/`.
 
 Example: `/share the daily brief system`
+
+### /process
+
+**Purpose:** Empty your GTD inbox to zero using the decision tree.
+
+Opens `gtd/inbox.md`, walks through each item one at a time — routes to projects, next-actions, waiting-for, someday-maybe, or trash. Refreshes the dashboard when done.
+
+### /review
+
+**Purpose:** Guided weekly GTD review. Run Friday afternoons.
+
+Four phases: GET CLEAR (empty inbox + mind sweep) → GET CURRENT (walk through all lists) → GET CREATIVE (scan someday/maybe and areas) → REBUILD (refresh dashboard). Target: 30-60 minutes.
+
+### GTD Telegram shortcuts (instant, via @matara_hq_bot)
+
+- `c: [text]` — capture to inbox immediately
+- `inbox` — show current inbox items
+- `gtd` — show dashboard summary
+- `done: [text]` — mark an action complete
+- `add action @context [text]` — add directly to next-actions
 
 ### Daily Brief (automated)
 
