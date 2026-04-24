@@ -16,6 +16,7 @@
 |-----------|-----|---------|
 | Working on the Telegram bot or CommandOS | `docs/command-os.md` | Telegram AI bot — agents, sessions, commands, Windows fixes |
 | Working on the Daily Brief, funnel metrics, or morning report | `docs/daily-brief.md` | Daily Brief system — architecture, scripts, config, common ops |
+| Working on GTD system, inbox, projects, or task management | `docs/productivity-os.md` | ProductivityOS — GTD files, commands, Telegram shortcuts, weekly review |
 
 ## Integrations
 
