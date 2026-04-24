@@ -1,16 +1,16 @@
 # Key Metrics
 
-> Auto-generated from database. Last updated: 2026-04-23
+> Auto-generated from database. Last updated: 2026-04-24
 > Source: `data/data.db` | Regenerate: `python scripts/generate_metrics.py`
 
 ## Revenue & Invoices
 | Metric | Value | As Of |
 |--------|-------|-------|
-| Total invoiced | R15,500 | 2026-04-23 |
-| Total paid | R7,750 | 2026-04-23 |
-| Outstanding | R7,750 | 2026-04-23 |
-| Invoices raised | 2 | 2026-04-23 |
-| Paid invoices | 1 | 2026-04-23 |
+| Total invoiced | R15,500 | 2026-04-24 |
+| Total paid | R7,750 | 2026-04-24 |
+| Outstanding | R7,750 | 2026-04-24 |
+| Invoices raised | 2 | 2026-04-24 |
+| Paid invoices | 1 | 2026-04-24 |
 
 ### Invoice Detail
 | Invoice | Date | Client | Description | Amount | Status |
@@ -35,11 +35,11 @@
 ## Exchange Rates (from USD)
 | Currency | Rate | As Of |
 |----------|------|-------|
-| AUD | 1.3981 | 2026-04-22 |
-| CAD | 1.3666 | 2026-04-22 |
-| EUR | 0.8523 | 2026-04-22 |
-| GBP | 0.7407 | 2026-04-22 |
-| ZAR | 16.4689 | 2026-04-22 |
+| AUD | 1.3979 | 2026-04-23 |
+| CAD | 1.3670 | 2026-04-23 |
+| EUR | 0.8551 | 2026-04-23 |
+| GBP | 0.7403 | 2026-04-23 |
+| ZAR | 16.4679 | 2026-04-23 |
 
 > 1 USD = R16.47 ZAR today
 > 1 GBP = R22.24 ZAR today
@@ -47,6 +47,6 @@
 ## Data Freshness
 | Source | Latest Record | Status |
 |--------|---------------|--------|
-| finance_summary | 2026-04-23 | Connected |
-| fx_rates | 2026-04-22 | Connected |
+| finance_summary | 2026-04-24 | Connected |
+| fx_rates | 2026-04-23 | Connected |
 | invoices | 2026-04-21 | Connected |

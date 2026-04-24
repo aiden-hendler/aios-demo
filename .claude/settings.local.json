@@ -1,10 +1,13 @@
 {
-  "permissions": {
-    "allow": [
-      "Bash(git config:*)"
-    ]
-  },
   "env": {
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git config:*)",
+      "Bash(.venv\\\\Scripts\\\\python.exe scripts\\\\daily_brief.py)",
+      "Bash(cmd /c \".venv\\\\Scripts\\\\python.exe scripts\\\\daily_brief.py\")",
+      "Bash(/c/Users/Aiden/projects/AIOS-demo/.venv/Scripts/python.exe *)"
+    ]
   }
 }

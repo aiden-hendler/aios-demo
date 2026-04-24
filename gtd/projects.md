@@ -7,7 +7,10 @@
 
 ## Main Business
 
-_(No projects yet — they'll be added as you process your inbox)_
+### matara.cloud Email Setup
+- **Goal:** Get matara.cloud email working so no emails are lost — likely as an alias
+- **Status:** Not started
+- **Next Action:** Review options for setting up matara.cloud email as an alias (@me)
 
 ## Side Projects
 

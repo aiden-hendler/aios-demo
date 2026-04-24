@@ -2,4 +2,4 @@
 
 > Capture everything here. Process to zero with `/process`.
 
-_(Empty — inbox is at zero)_
+- [ ] Pay Mark 1k + 1k tip for fixing tiles

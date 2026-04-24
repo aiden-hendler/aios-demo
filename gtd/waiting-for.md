@@ -7,10 +7,8 @@
 
 ## Active
 
-- [ ] **eServices** — Car license renewal processing. Requested: 2026-04-22
-
 ---
 
 ## Completed
 
-_(Move items here when received, with completion date)_
+- [x] **eServices** — Car license renewal processing. Completed: 2026-04-24

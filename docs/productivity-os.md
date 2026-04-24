@@ -42,19 +42,19 @@ Inbox capture (Claude Code / Telegram bot)
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
+| Command    | Purpose                                                                  |
+| ---------- | ------------------------------------------------------------------------ |
 | `/process` | Empty inbox to zero using decision tree — routes each item interactively |
-| `/review` | Guided weekly review — GET CLEAR → GET CURRENT → GET CREATIVE → REBUILD |
+| `/review`  | Guided weekly review — GET CLEAR → GET CURRENT → GET CREATIVE → REBUILD  |
 
 ## Telegram Shortcuts (instant, no agent spin-up)
 
-| Message | Action |
-|---------|--------|
-| `c: [text]` | Capture to inbox immediately |
-| `inbox` | Show current inbox items |
-| `gtd` | Show dashboard summary |
-| `done: [text fragment]` | Mark matching action complete |
+| Message                  | Action                                     |
+| ------------------------ | ------------------------------------------ |
+| `c: [text]`              | Capture to inbox immediately               |
+| `inbox`                  | Show current inbox items                   |
+| `gtd`                    | Show dashboard summary                     |
+| `done: [text fragment]`  | Mark matching action complete              |
 | `add action @ctx [text]` | Add directly to next-actions under context |
 
 ## How It Works

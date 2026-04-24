@@ -189,22 +189,37 @@ def run_daily_brief(target_date=None, preset="small_team", dry_run=False,
     # 7. Call Gemini
     result = _call_gemini(mega_prompt, model=model)
 
-    if result.get("error"):
-        logger.error(f"Brief generation failed: {result['error']}")
-        conn.close()
-        return None
+    gemini_failed = bool(result.get("error"))
 
-    brief_text = result["text"]
+    if gemini_failed:
+        logger.warning(f"Gemini unavailable — generating partial brief without AI synthesis: {result['error']}")
+        brief_text = (
+            f"## Metrics\n\n{metrics_text}\n\n"
+            + (f"## Recent Meetings\n\n{meetings_text}\n\n" if meetings_text else "")
+            + (f"## Slack\n\n{slack_text}\n\n" if slack_text else "")
+        )
+    else:
+        brief_text = result["text"]
 
     # 8. Add metadata header
+    gemini_notice = (
+        "\n> ⚠️ **Gemini unavailable** — AI synthesis skipped. "
+        "Raw data shown below. Run again later for the full brief.\n"
+        if gemini_failed else ""
+    )
     header = (
         f"# Daily Brief — {target_date}\n\n"
         f"> Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
-        f"> Model: {result.get('model', 'unknown')}\n"
-        f"> Tokens: {result.get('input_tokens', 0):,} in / "
-        f"{result.get('output_tokens', 0):,} out\n"
-        f"> Cost: ${result.get('cost_usd', 0):.4f}\n"
-        f"> Preset: {preset}\n\n---\n\n"
+        + (
+            f"> Model: {result.get('model', 'unknown')}\n"
+            f"> Tokens: {result.get('input_tokens', 0):,} in / "
+            f"{result.get('output_tokens', 0):,} out\n"
+            f"> Cost: ${result.get('cost_usd', 0):.4f}\n"
+            if not gemini_failed else "> Model: unavailable\n"
+        )
+        + f"> Preset: {preset}\n"
+        + gemini_notice
+        + "\n---\n\n"
     )
     full_brief = header + brief_text
 
@@ -241,10 +256,13 @@ def run_daily_brief(target_date=None, preset="small_team", dry_run=False,
 
     conn.close()
 
-    logger.info(
-        f"Daily brief complete. Cost: ${result.get('cost_usd', 0):.4f}. "
-        f"Saved to: {output_path}"
-    )
+    if gemini_failed:
+        logger.warning(f"Partial brief saved (no AI synthesis) — run again later for the full brief. Saved to: {output_path}")
+    else:
+        logger.info(
+            f"Daily brief complete. Cost: ${result.get('cost_usd', 0):.4f}. "
+            f"Saved to: {output_path}"
+        )
     return str(output_path)
 
 
@@ -285,10 +303,7 @@ def main():
             deliver=False,
             model=args.model,
         )
-        if result:
-            print(result)
-        else:
-            print("Brief generation failed. Check logs above.")
+        print(result if result else "Brief generation failed. Check logs above.")
         return
 
     result = run_daily_brief(

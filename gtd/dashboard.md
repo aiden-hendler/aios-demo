@@ -1,22 +1,20 @@
 # GTD Dashboard
 
-> **Projects:** 4 active | **Next Actions:** 6 defined | **Waiting For:** 1 items
+> **Projects:** 5 active | **Next Actions:** 8 defined | **Waiting For:** 0 items
 > **Last Review:** — | **Next Review:** —
 
 ---
 
 ## Flagged / Urgent
 
-- [ ] ⚡ Bank transfer for Oliver — DUE TOMORROW (2026-04-24)
+- [ ] ⚡ Bank transfer for Oliver — DUE TODAY (2026-04-24)
 
 ---
 
 ## Active Projects by Area
 
-
-
-
 ### Main Business
+- [ ] matara.cloud Email Setup -> Not started — next: review alias options
 
 ### Side Projects
 
@@ -30,7 +28,7 @@
 
 ## Recently Completed
 
-_(Nothing completed yet — your first win is coming!)_
+- [x] eServices — Car license renewal (2026-04-24)
 
 ---
 
@@ -39,7 +37,6 @@ _(Nothing completed yet — your first win is coming!)_
 
 
 
-- [ ] **eServices** — Car license renewal processing. Requested: 2... (1d)
 
 ---
 

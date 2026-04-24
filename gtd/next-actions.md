@@ -9,6 +9,9 @@
 _Actions only you can do — decisions, approvals, personal tasks, creative work._
 
 - [ ] ⚡ Do bank transfer for Oliver [DUE TOMORROW 2026-04-24]
+- [ ] Review options for setting up matara.cloud email as an alias
+- [ ] Send Sue insurance contact so she can reach out for glasses
+- [ ] Email surgeon asking for discount — medical aid rates don't cover much (for mom)
 - [ ] Discuss batmitzvah gift spreadsheet approach with Sasha — confirm plan before building
 - [ ] Investigate why Anna listing not showing (check platform, listing status, visibility settings)
 
@@ -31,7 +34,7 @@ _(No actions yet)_
 ### @errands
 _Physical, in-person tasks._
 
-_(No actions yet)_
+- [ ] Go to police station to get affidavit for Telkom
 
 ### @think
 _Creative thinking, brainstorming, reflection — needs uninterrupted time._
