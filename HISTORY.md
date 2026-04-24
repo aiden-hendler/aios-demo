@@ -8,6 +8,18 @@
 
 ---
 
+## 2026-04-24
+
+### ProductivityOS Install — GTD Task Management System
+- Installed GTD system: 8 markdown files in `gtd/` (inbox, projects, next-actions, waiting-for, someday-maybe, areas, dashboard, review-checklist)
+- Added `/process` and `/review` commands for inbox processing and weekly review
+- Added `scripts/refresh_dashboard.py` and `scripts/inbox_writer.py` (Windows-compatible)
+- Added Telegram GTD shortcuts via `apps/command/gtd_handler.py` — instant capture, dashboard, done marking without agent spin-up
+- First brain dump: 10 items processed → 4 projects, 6 actions, 1 waiting-for (car license eServices)
+- Bank transfer for Oliver flagged urgent (due today)
+
+---
+
 ## 2026-04-23
 
 ### Daily Brief Install — AI Morning Intelligence Report
